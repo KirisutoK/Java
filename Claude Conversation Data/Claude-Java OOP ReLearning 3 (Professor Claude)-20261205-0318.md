@@ -540,7 +540,7 @@ Go ahead and send it — paste the code directly or upload the file, whichever's
 ```// Creation Date: August 11, 2026. at 8:36 PM
 // Last Modified: August 12, 2026. at  6:32 PM
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -659,7 +659,7 @@ Go ahead, send the code.
 // Creation Date: August 12, 2026. at 6:50 PM
 // Last Modified: August 12, 2026. at  7:15 PM
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -763,7 +763,7 @@ Go ahead, send the code.
 > 8/12/2026 19:22:53
 
 ```
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -862,7 +862,7 @@ Go ahead, send the code.
 // Creation Date: August 12, 2026. at 7:24 PM
 // Last Modified: August 12, 2026. at  7:39 PM
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -977,7 +977,7 @@ Go ahead, send the code.
 
 import java.util.HashMap;
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -1096,7 +1096,7 @@ Send it over.
 // Creation Date: August 13, 2026. at 6:40 PM
 // Last Modified: August 13, 2026. at  7:04 PM
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -1835,7 +1835,7 @@ Send it over.
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -1938,7 +1938,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2287,7 +2287,7 @@ import java.time.LocalTime;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2440,7 +2440,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2589,7 +2589,7 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.temporal.ChronoUnit;
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2812,8 +2812,8 @@ Go ahead, send them both over.
 >
 > - Reading the skill for file reading
 > - Listing contents of both zip files
-> - Reading Problems02 Main.java
-> - Reading Problems03 Main.java and Event.java
+> - Reading Problems02 main.java
+> - Reading Problems03 main.java and Event.java
 > - **Done**
 
 Alright, reviewed both. Here's the feedback:
@@ -2837,7 +2837,7 @@ One thing worth knowing: the method reassigns `zdt` on each conversion instead o
 
 What's solid:
 - Creating a separate `Event` class with its own file is the right OOP instinct — name, datetime, and duration logic all encapsulated cleanly.
-- `getDuration()` and `getTimeRemaining()` as methods on `Event` keeps `Main` clean.
+- `getDuration()` and `getTimeRemaining()` as methods on `Event` keeps `main` clean.
 - Selection sort implemented correctly and your note about planning to learn better sorting algorithms later shows good self-awareness.
 - Splitting the sorted print into two loops (future events first, passed events after) is a clean approach.
 - `.toDaysPart()`, `.toHoursPart()`, `.toMinutesPart()`, `.toSecondsPart()` — correct Java 9+ Duration component methods, good use.
@@ -2901,7 +2901,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Main {
+public class main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
