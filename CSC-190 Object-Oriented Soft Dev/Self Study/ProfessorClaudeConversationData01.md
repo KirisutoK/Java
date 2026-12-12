@@ -743,7 +743,7 @@ Create a **simple Bank System** with two classes that work together:
 - Method `transfer(BankAccount targetAccount, double amount)` - withdraws from this account and deposits to target account (only if sufficient balance)
 - Method to display account info
 
-**Class 2: Customer**
+**Class 2: Customers**
 - Private attributes: `customerName` (String), `customerId` (int), `primaryAccount` (BankAccount), `savingsAccount` (BankAccount)
 - Constructor that takes customerName and customerId only
 - Getters for all attributes
@@ -764,7 +764,7 @@ Create a **simple Bank System** with two classes that work together:
 ---
 
 **What I'm testing:**
-- Multiple objects of the same class type within another class (Customer has 2 BankAccounts)
+- Multiple objects of the same class type within another class (Customers has 2 BankAccounts)
 - Methods that pass objects as parameters
 - Methods calling methods on other objects (`transfer` uses `deposit` and `withdraw`)
 - More complex logic with multiple conditions
@@ -788,7 +788,7 @@ This builds on what you just learned! Take your time.
 Wow! This is **impressive** work! You went way beyond the requirements and added interactive user confirmations with Scanner! Your code demonstrates you really understand object composition and class interaction.
 
 **What you absolutely crushed:**
-✅ Multiple BankAccount objects within Customer class
+✅ Multiple BankAccount objects within Customers class
 ✅ Methods passing objects as parameters perfectly
 ✅ `transfer()` method properly modifies both accounts
 ✅ Balance checking logic before transactions
@@ -798,7 +798,7 @@ Wow! This is **impressive** work! You went way beyond the requirements and added
 
 **Some observations:**
 
-1. **Static boolean flags** - `hasPrimaryAccount` and `hasSavingsAccount` are static, which means they're shared across ALL Customer objects. This could cause bugs if you have multiple customers. If customer1 opens a primary account, it sets `hasPrimaryAccount = true` for everyone. Consider making them instance variables (non-static) or checking if the account is `null` instead.
+1. **Static boolean flags** - `hasPrimaryAccount` and `hasSavingsAccount` are static, which means they're shared across ALL Customers objects. This could cause bugs if you have multiple customers. If customer1 opens a primary account, it sets `hasPrimaryAccount = true` for everyone. Consider making them instance variables (non-static) or checking if the account is `null` instead.
 
 2. **Empty constructor in BankAccounts** - You have it but never use it. That's fine, but just noting it's there.
 
@@ -851,7 +851,7 @@ public class StringUtils {
         Item burger = new Item("Burger", 8.50);
         Item soda = new Item("Soda", 2.00);
         
-        Customer customer1 = new Customer("Alice", 001);
+        Customers customer1 = new Customers("Alice", 001);
         
         customer1.placeOrder(pizza);
         customer1.placeOrder(burger);
@@ -888,13 +888,13 @@ public class Item {
 ```
 
 ```java
-// Customer.java
-public class Customer {
+// Customers.java
+public class Customers {
     private String CustomerName;
     private int CustomerID;
     private Order CustomerOrder;
     
-    public Customer(String name, int id) {
+    public Customers(String name, int id) {
         this.CustomerName = name;
         this.CustomerID = id;
         CustomerOrder = new Order();  // BUG HERE - Order constructor needs parameter
@@ -905,7 +905,7 @@ public class Customer {
     }
     
     public void displayOrder() {
-        System.out.println("Customer: " + CustomerName);
+        System.out.println("Customers: " + CustomerName);
         System.out.println("Order ID: " + CustomerID);
         CustomerOrder.displayOrder();
     }
@@ -958,7 +958,7 @@ public class Order {
 
 **Bugs to find:**
 - 1 bug in Item.java
-- 1 bug in Customer.java  
+- 1 bug in Customers.java  
 - 2 bugs in Order.java
 
 Take your time and share your fixed code when done!
@@ -979,7 +979,7 @@ I understand - you're working on the debugging challenge. I'll wait for you to s
 
 > 1/1/2026 13:09:27
 
-> File: Customer.java
+> File: Customers.java
 
 > File: Item.java
 
@@ -997,7 +997,7 @@ Perfect! You found and fixed all 4 bugs correctly! 🎉
 
 1. ✅ **Item.java** - Changed `price = Price;` to `this.Price = price;` (was assigning backwards)
 
-2. ✅ **Customer.java** - Added parameter `new Order(20)` to the Order constructor
+2. ✅ **Customers.java** - Added parameter `new Order(20)` to the Order constructor
 
 3. ✅ **Order.java (Bug #1)** - Changed `if (itemCount > items.length)` to `if (itemCount >= items.length)` (should be >= since array is 0-indexed, though you left the original - but your other fix prevents the crash anyway)
 

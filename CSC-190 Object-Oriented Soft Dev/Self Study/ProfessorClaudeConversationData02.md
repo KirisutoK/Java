@@ -569,7 +569,7 @@ banking/
 │   ├── CheckingAccount.java (public)
 │   └── AccountValidator.java (package-private!)
 ├── customers/
-│   ├── Customer.java (public)
+│   ├── Customers.java (public)
 │   └── CustomerDatabase.java (package-private!)
 └── security/
     ├── Authenticator.java (public)
@@ -656,7 +656,7 @@ banking/
 │   ├── Transaction.java (package-private)
 │   └── BankingService.java (public)
 ├── customers/
-│   ├── Customer.java (public)
+│   ├── Customers.java (public)
 │   └── CustomerDatabase.java (package-private)
 └── security/
     ├── Authenticator.java (public)
@@ -679,16 +679,16 @@ banking/
 
 ### **Package: banking.customers**
 
-**Class: Customer (public)**
+**Class: Customers (public)**
 - Private attributes: `name` (String), `customerId` (String), `primaryAccount` (Account - from banking.core)
 - Constructor takes name and customerId
 - Public method: `openAccount(Account account)` — sets primaryAccount
 - Public method: `displayCustomerInfo()` — shows customer and account info
 
 **Class: CustomerDatabase (package-private!)**
-- Private attributes: `customers` (Customer array, size 20), `customerCount` (int)
-- Package-private method: `addCustomer(Customer customer)`
-- Package-private method: `findCustomer(String customerId)` — returns Customer or null
+- Private attributes: `customers` (Customers array, size 20), `customerCount` (int)
+- Package-private method: `addCustomer(Customers customer)`
+- Package-private method: `findCustomer(String customerId)` — returns Customers or null
 
 ---
 
@@ -730,7 +730,7 @@ public class StringUtils {
 1. Authenticate a user with Authenticator
 2. Create BankingService
 3. Create accounts using BankingService (which creates Account objects internally)
-4. Create Customer objects
+4. Create Customers objects
 5. Have customers open accounts
 6. Perform deposits and withdrawals through BankingService
 7. Display customer info
@@ -922,7 +922,7 @@ Let me extract and review your files!
 > - View BankingService.java
 > - View SavingsAccount.java
 > - View CheckingAccount.java
-> - View Customer.java
+> - View Customers.java
 > - View CustomerDatabase.java
 > - View Authenticator.java
 > - View EncryptionHelper.java
@@ -991,7 +991,7 @@ Reversing a reversed string gives you back the original — that's correct decry
 
 ❌ **`isFull()` in BankingService uses `>` instead of `>=`** - same bug pattern you've fixed before!
 
-❌ **`Customer` has no `displayCustomerInfo()` method** as required
+❌ **`Customers` has no `displayCustomerInfo()` method** as required
 
 ❌ **`decrypt()` logic is wrong** - explained above
 
