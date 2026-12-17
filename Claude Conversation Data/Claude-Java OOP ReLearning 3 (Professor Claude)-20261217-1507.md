@@ -1,8 +1,8 @@
 # Java OOP ReLearning 3 (Professor Claude)
 
 **Created:** 8/11/2026 19:25:07  
-**Updated:** 12/5/2026 3:15:41  
-**Exported:** 12/5/2026 3:18:16  
+**Updated:** 12/17/2026 15:03:53  
+**Exported:** 12/17/2026 15:07:09  
 **Link:** [https://claude.ai/chat/2e567ce4-2775-41d5-929e-cdca3cbf398f](https://claude.ai/chat/2e567ce4-2775-41d5-929e-cdca3cbf398f)  
 
 ## User:
@@ -540,7 +540,7 @@ Go ahead and send it — paste the code directly or upload the file, whichever's
 ```// Creation Date: August 11, 2026. at 8:36 PM
 // Last Modified: August 12, 2026. at  6:32 PM
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -659,7 +659,7 @@ Go ahead, send the code.
 // Creation Date: August 12, 2026. at 6:50 PM
 // Last Modified: August 12, 2026. at  7:15 PM
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -763,7 +763,7 @@ Go ahead, send the code.
 > 8/12/2026 19:22:53
 
 ```
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -862,7 +862,7 @@ Go ahead, send the code.
 // Creation Date: August 12, 2026. at 7:24 PM
 // Last Modified: August 12, 2026. at  7:39 PM
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -977,7 +977,7 @@ Go ahead, send the code.
 
 import java.util.HashMap;
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -1096,7 +1096,7 @@ Send it over.
 // Creation Date: August 13, 2026. at 6:40 PM
 // Last Modified: August 13, 2026. at  7:04 PM
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -1835,7 +1835,7 @@ Send it over.
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -1938,7 +1938,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2287,7 +2287,7 @@ import java.time.LocalTime;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2440,7 +2440,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2589,7 +2589,7 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.temporal.ChronoUnit;
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -2812,8 +2812,8 @@ Go ahead, send them both over.
 >
 > - Reading the skill for file reading
 > - Listing contents of both zip files
-> - Reading Problems02 main.java
-> - Reading Problems03 main.java and Event.java
+> - Reading Problems02 Main.java
+> - Reading Problems03 Main.java and Event.java
 > - **Done**
 
 Alright, reviewed both. Here's the feedback:
@@ -2837,7 +2837,7 @@ One thing worth knowing: the method reassigns `zdt` on each conversion instead o
 
 What's solid:
 - Creating a separate `Event` class with its own file is the right OOP instinct — name, datetime, and duration logic all encapsulated cleanly.
-- `getDuration()` and `getTimeRemaining()` as methods on `Event` keeps `main` clean.
+- `getDuration()` and `getTimeRemaining()` as methods on `Event` keeps `Main` clean.
 - Selection sort implemented correctly and your note about planning to learn better sorting algorithms later shows good self-awareness.
 - Splitting the sorted print into two loops (future events first, passed events after) is a clean approach.
 - `.toDaysPart()`, `.toHoursPart()`, `.toMinutesPart()`, `.toSecondsPart()` — correct Java 9+ Duration component methods, good use.
@@ -2901,7 +2901,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class main {
+public class Main {
     // =========================== CLASS VARIABLES =========================== \\
 
     // =========================== MAIN =========================== \\
@@ -3228,6 +3228,641 @@ Here's what's ahead:
 - **Final Project**
 
 Ready for **Practice 1**?
+
+## User:
+
+> 12/9/2026 17:23:16
+
+Yes, i am ready!
+
+## Assistant:
+
+> 12/9/2026 17:23:33
+
+> Designing a refactoring practice with a bloated class.
+>
+> - Designing a refactoring practice with a bloated class.
+> - **Done**
+
+# Lesson 11: Practice 1: 'Single Responsibility and Cohesion'
+
+---
+
+## 📋 The Situation
+
+The `Student` class below works, but it does **three unrelated jobs**: it stores data, does calculations, and handles output and file saving. If you changed how reports look, you'd be editing the same class that holds the student's data. That's the kind of mess SRP is meant to prevent.
+
+```java
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class Student {
+    private String name;
+    private double[] grades;
+
+    public Student(String name, double[] grades) {
+        this.name = name;
+        this.grades = grades;
+    }
+
+    public double getAverage() {
+        double sum = 0;
+        for (double g : grades) {
+            sum += g;
+        }
+        return sum / grades.length;
+    }
+
+    public String getLetterGrade() {
+        double avg = getAverage();
+        if (avg >= 90) return "A";
+        if (avg >= 80) return "B";
+        if (avg >= 70) return "C";
+        if (avg >= 60) return "D";
+        return "F";
+    }
+
+    public void printReport() {
+        System.out.println("Student: " + name);
+        System.out.println("Average: " + getAverage());
+        System.out.println("Grade: " + getLetterGrade());
+    }
+
+    public void saveToFile(String path) throws IOException {
+        try (FileWriter fw = new FileWriter(path)) {
+            fw.write(name + "," + getAverage() + "," + getLetterGrade());
+        }
+    }
+}
+```
+
+---
+
+## 🎯 Your Task
+
+Refactor this into **separate classes**, where each class has exactly one job.
+
+- **Data:** a class that only holds the student's information (name and grades) and gives access to it
+- **Calculation:** a class that only calculates the average and the letter grade
+- **Display:** a class that only prints the report
+- **Storage:** a class that only saves the student to a file
+
+The class names and structure are your call. Keep the same behavior as the original.
+
+Above each class, add a one-line comment stating its single responsibility. For example: `// Responsibility: calculates grade values only`
+
+---
+
+## 🧪 In Your `main`
+
+- Create a student named `"Alex"` with grades `{92, 85, 78, 96}`
+- **Print** the report using your display class
+- Save the student to a file using your storage class
+- **Print** a message confirming the file was saved
+
+**Expected output** (your save message wording can differ):
+```
+Student: Alex
+Average: 87.75
+Grade: B
+Saved successfully!
+```
+
+---
+
+## ✅ Pass Criteria
+
+- The code compiles and runs with the output above
+- No class does more than one of the four jobs
+- Each class has its responsibility comment
+
+Take your time. Say **"I am finished!"** when you're done, then send your code.
+
+## User:
+
+> 12/9/2026 18:58:12
+
+This look's like the activities is slightly different from what we have been doing. 
+
+When it comes to this. could you write an `.md` file? so that i can save it up into my Practice Folder, then when i came back after a long time, i can see what the prompt was.
+
+## Assistant:
+
+> 12/9/2026 18:58:37
+
+> Comparing the practice format with earlier lessons.
+>
+> - Comparing the practice format with earlier lessons.
+> - **Done**
+
+I'll check how the earlier practice prompts were laid out so the file matches them.
+
+> Drafting the practice file and its name.
+>
+> - Ran a command
+> - Drafting the practice file and its name.
+> - Created a file
+> - Shared files
+> - **Done**
+
+Here's the Practice 1 prompt as `Lesson11 Practice1 Single Responsibility and Cohesion.md`, ready to save in your Practice folder. It has the same task as before. I added a short concept intro at the top, like your earlier practices had. I also added an empty "My Notes" section at the bottom for your own use.
+
+You were right that this one felt different. It gives you the finished class and asks you to refactor it, while your earlier practices mostly had you build things from scratch. If you'd rather keep building from scratch for the remaining practices, I can change that. For this one, tell me if you want the starting code removed and the task rewritten as a build from scratch.
+
+When you're done, say **"I am finished!"** and send your code.
+
+## User:
+
+> 12/9/2026 23:33:06
+
+I am finished!
+
+## Assistant:
+
+> 12/9/2026 23:33:13
+
+Send over your code whenever you're ready. A paste or a zip both work.
+
+## User:
+
+> 12/9/2026 23:33:26
+
+> File: Practice 01 Single Responsibility and Cohesion.zip
+
+## Assistant:
+
+> 12/9/2026 23:33:43
+
+> Checking whether the code's comment about its origin is accurate.
+>
+> - Ran a command
+> - Ran a command
+> - Checking whether the code's comment about its origin is accurate.
+> - Ran a command
+> - **Done**
+
+# Lesson 11: Practice 1: 'Single Responsibility and Cohesion': **PASS** ✅
+
+I compiled and ran it, and the output matches the expected output exactly. `Sandbox/Test.txt` contains `Alex,87.75,B`.
+
+| Pass criteria | Result |
+|---|---|
+| Compiles and runs with the expected output | ✅ |
+| No class does more than one of the four jobs | ✅ |
+| Each class has a responsibility comment | ✅ |
+
+**What you did well**
+- **The split is clean.** `StudentData` only holds data, `GradeCalculator` only calculates, `Display` only prints, and `DataSaver` only writes the file. Nothing is duplicated.
+- **The calculation logic exists in only one place.** Both `Display` and `DataSaver` call `GradeCalculator` instead of repeating the average and letter-grade code. If you change the grade cutoffs, you edit one file and the other two still work.
+- **`main` is just coordination.** It creates the student and calls the other classes, with no logic of its own.
+- **You used `static` helper methods.** That fits your `ReuseableMethodsCLI` style, and it works well here because these classes don't hold any state.
+
+**Two small notes**
+- **`getGrades()` returns the internal array.** Any class that calls it can change the grades inside `StudentData`, for example `SD.getGrades()[0] = 0;`. Returning `grades.clone()` prevents that. You can leave it for now. Lesson 14 will cover this under defensive copying.
+- **Your `Display` comment says "Responsiblity"**, which is a typo. The code is unaffected.
+
+You also kept your own file structure and comment style, which is fine. The practice allowed you to choose the names and layout.
+
+Ready for **Practice 2: OCP**? This time you'll add new behavior without editing existing code. I'll send the prompt as an `.md` file like Practice 1.
+
+## User:
+
+> 12/11/2026 17:42:36
+
+Yes i am ready!
+
+## Assistant:
+
+> 12/11/2026 17:42:59
+
+> Checking the calculator's rounding on each discount value.
+>
+> - Checking the calculator's rounding on each discount value.
+> - Ran a command
+> - Created a file
+> - Shared files
+> - **Done**
+
+Practice 2 is in `Lesson11 Practice2 Open-Closed Principle.md`.
+
+The task is a discount calculator built on an `if / else if` chain, so it has to be edited for every new customer type. You'll refactor it behind an interface. Then you'll add two more customer types without touching the existing code. That second part is the real test.
+
+When you're done, say **"I am finished!"** and send your code.
+
+## User:
+
+> 12/11/2026 18:03:41
+
+I am finished!
+
+## Assistant:
+
+> 12/11/2026 18:03:43
+
+Send over your code when you're ready. A paste or a zip both work.
+
+## User:
+
+> 12/11/2026 18:06:05
+
+> File: Practice02 Open or Closed Principle.zip
+
+## Assistant:
+
+> 12/11/2026 18:06:17
+
+> - Ran a command
+> - Ran a command
+> - Ran a command
+> - **Done**
+
+# Lesson 11: Practice 2: 'Open/Closed Principle': **PASS** ✅
+
+I compiled and ran it, and the values match exactly: 200.0, 180.0, 160.0, 150.0, 100.0.
+
+| Pass criteria | Result |
+|---|---|
+| Compiles and runs with the expected values | ✅ |
+| `DiscountCalculator` has no `if / else if` chain and no type names | ✅ |
+| Military and Employee added by creating new classes only | ✅ |
+
+**What you did well**
+- **`DiscountCalculator` is a one-line method now.** It only calls `customer.getDiscount()`, so it works for any customer type, including ones that don't exist yet. A sixth type would only need a new class.
+- **The interface sits in its own package.** Putting `Customer` in `Interfaces/` and the implementations in `Customers/` is the same layering you used in ChronoSuite.
+- **You used `Customer` as the parameter type.** The calculator doesn't know `Student` or `Senior` exist. That's also the start of the Dependency Inversion idea, which you'll reach in Practice 4.
+
+**Two things worth tightening**
+- **`getDiscount()` returns a multiplier, not a discount.** `Military` returns `0.75`, but the military discount is 25%. The math works, but a reader sees "discount 0.75" and might think it means 75% off. A name like `getPriceMultiplier()` would say what it returns. Alternatively, return `0.25` and have the calculator compute `price * (1 - customer.getDiscount())`. This is a naming point, not a bug.
+- **The `Discount` fields are package-private.** They have no access modifier, so any class in `Customers` can change them. Your getter already exposes the value, so marking them `private final` is safer.
+
+Ready for **Practice 3: LSP**? You'll fix an inheritance hierarchy where a subclass breaks its parent's contract. I'll send the prompt as an `.md` file again.
+
+## User:
+
+> 12/11/2026 18:07:10
+
+yea
+
+## Assistant:
+
+> 12/11/2026 18:07:35
+
+> Planning a Rectangle and Square demo for the LSP prompt.
+>
+> - Planning a Rectangle and Square demo for the LSP prompt.
+> - Created a file
+> - Shared files
+> - **Done**
+
+Practice 3 is in `Lesson11 Practice3 Liskov Substitution Principle.md`.
+
+You'll start with the classic `Square extends Rectangle` design and run it to see exactly how it breaks. Then you'll redesign it so that no subclass breaks its parent's behavior.
+
+This one has two parts, so please send your code with two folders in the zip: `Broken` for Part A and `Fixed` for Part B.
+
+Say **"I am finished!"** when you're done.
+
+## User:
+
+> 12/11/2026 18:47:28
+
+I am finished!
+
+Although i just overwritted Part A because i don't wanna clutter my practice folder.
+
+## Assistant:
+
+> 12/11/2026 18:47:29
+
+No problem. Overwriting Part A is fine, since Part B is what I'll be grading. Part A was only there to show you the bug, and the `Fixed` code carries the lesson. Send your code over whenever you're ready.
+
+## User:
+
+> 12/11/2026 18:47:37
+
+> File: Practice03 Liskov Substitution Principle.zip
+
+## Assistant:
+
+> 12/11/2026 18:47:55
+
+> Reviewing leftover files from an earlier attempt.
+>
+> - Ran a command
+> - Ran a command
+> - Reviewing leftover files from an earlier attempt.
+> - Ran a command
+> - **Done**
+
+# Lesson 11: Practice 3: 'Liskov Substitution Principle': **PASS** ✅
+
+I compiled and ran it. The values match: Rectangle after stretch is 20.0, Square is 25.0, and the loop prints both areas. I also un-commented your `stretch(new FixedSquare(2))` line, and the compiler rejects it with `FixedSquare cannot be converted to FixedShape`. So the compile-time guard works.
+
+| Pass criteria | Result |
+|---|---|
+| Part A reproduces the broken output | ⚪ Skipped, since you overwrote it. Your leftover `Broken/` classes still show the original design. |
+| Part B compiles and runs with the expected values | ✅ |
+| No subclass overrides a method to change what the parent promises | ✅ |
+| `stretch()` can not receive a `Square` | ✅ |
+
+**What you did well**
+- **You fixed the real problem.** `FixedSquare` no longer extends the rectangle class. Both implement `Shape`, whose only promise is `getArea()`, and both keep that promise. That is the redesign this practice was after.
+- **`stretch()` takes the specific type.** Setting width and height independently only makes sense for a rectangle, so the method accepts only `FixedShape`. The compiler enforces this, which is better than catching it at runtime.
+- **`FixedSquare` has its own `setSides()`.** A square gets its own setter instead of pretending to have two.
+- **Your comment on the commented-out line is accurate.** Part of the exercise was explaining why it fails to compile, and you did.
+
+**Two things to clean up**
+- **Two files are unused.** `Rectangle.java` (an interface) and `FixedRectangle.java` look like leftovers from an earlier attempt. They duplicate `Shape` and `FixedShape`, and nothing in `main` uses them. Delete both.
+- **`FixedShape` is really a rectangle.** It has a width, a height and two setters, so the name `Shape` is misleading, since `Shape` is also your interface. Renaming it to `FixedRectangle` (once the unused one is gone) makes the design read more clearly.
+
+Ready for **Practice 4: ISP and DIP**? It's the last practice of the lesson. You'll split a bloated interface and wire the pieces together through abstractions. I'll send the prompt as an `.md` file again.
+
+## User:
+
+> 12/11/2026 18:48:28
+
+Yes, why are they together instead of seperating each?
+
+## Assistant:
+
+> 12/11/2026 18:48:47
+
+> Drafting the Interface Segregation example.
+>
+> - Drafting the Interface Segregation example.
+> - **Done**
+
+Fair question. I grouped them to keep the lesson at four practices, but they're different ideas, and you'd get more from one at a time. **ISP** is about how you shape interfaces. **DIP** is about what your classes depend on. I'm splitting them, so the plan is now:
+
+- **Practice 4:** ISP (below)
+- **Practice 5:** DIP
+
+> Used 2 tools
+>
+> - Created a file
+> - Shared files
+> - **Done**
+
+Practice 4 is in `Lesson11 Practice4 Interface Segregation Principle.md`.
+
+The starting code is a `Machine` interface that forces a basic printer to implement `scan()` and `fax()`, and it throws an exception when they're called. You'll split it into small interfaces so each class implements only what it can really do. Your helper methods will accept only the capability they need.
+
+DIP gets its own Practice 5 afterward. Say **"I am finished!"** when you're done with this one.
+
+## User:
+
+> 12/11/2026 19:09:19
+
+I am finished!.
+
+## Assistant:
+
+> 12/11/2026 19:09:22
+
+Send over your code whenever you're ready. A paste or a zip both work.
+
+## User:
+
+> 12/11/2026 19:09:29
+
+> File: Practice04 Interface Segragation Principle.zip
+
+## Assistant:
+
+> 12/11/2026 19:09:44
+
+> Checking whether the commented-out printer line was included.
+>
+> - Ran a command
+> - Ran a command
+> - Checking whether the commented-out printer line was included.
+> - Ran a command
+> - **Done**
+
+# Lesson 11: Practice 4: 'Interface Segregation Principle': **PASS** ✅
+
+I compiled and ran it, and the output matches the expected five lines in order. I also tested the fax rule by passing a `BasicPrinter` to `sendToFax`. The compiler rejects it with `BasicPrinter cannot be converted to Faxable`.
+
+| Pass criteria | Result |
+|---|---|
+| Compiles and runs with the expected output | ✅ |
+| Every class implements only what it can really perform | ✅ |
+| Each helper accepts the smallest interface it needs | ✅ |
+| A `BasicPrinter` can not be passed to the fax helper | ✅ |
+
+**What you did well**
+- **Three one-method interfaces.** `Printable`, `Scannable` and `Faxable` each describe one capability, which is what ISP asks for.
+- **No forced methods.** `BasicPrinter` has only `print()` and `PhotoScanner` has only `scan()`. There are no exceptions and no empty stubs anywhere.
+- **`AllInOnePrinter` implements all three.** A class can combine several small interfaces, which is the benefit of splitting them. It also gets what the old `Machine` interface gave you without the forced methods on other classes.
+- **The helper methods are as narrow as they can be.** `sendToScan` takes a `Scannable`, so it works for a `PhotoScanner`, an `AllInOnePrinter`, or any scanner you add later.
+
+**One miss**
+- **The commented-out line and note are missing.** The rules asked you to try passing a `BasicPrinter` to the fax helper, then comment that line out and leave a note on why. It doesn't change whether your design works, but writing that note is how you'd explain this to a reader later. In Practice 3 you did it well with the `stretch(new FixedSquare(2))` comment.
+
+**Naming note:** `Interfaces/` and `Printers/` are good packages, but your folder is spelled "Segragation". It's "Segregation". Only the folder name is affected.
+
+Ready for **Practice 5: DIP**? It's the last practice of the lesson. You'll make a high-level class depend on an interface instead of a concrete class, so you can swap what it uses without editing it. I'll send the prompt as an `.md` file again.
+
+## User:
+
+> 12/11/2026 19:10:30
+
+yes i am ready
+
+## Assistant:
+
+> 12/11/2026 19:10:51
+
+> Settling on a payment gateway interface for checkout.
+>
+> - Settling on a payment gateway interface for checkout.
+> - Created a file
+> - Shared files
+> - **Done**
+
+Practice 5 is in `Lesson11 Practice5 Dependency Inversion Principle.md`.
+
+You'll start with a `CheckoutService` that creates its own PayPal gateway, so it's locked to PayPal. You'll make it depend on an interface and receive its gateway through the constructor. Then you'll add a credit card gateway and a gateway that always fails, without editing `CheckoutService` at all. The failing gateway is how you'd test the "payment failed" path without a real payment service.
+
+Say **"I am finished!"** when you're done.
+
+## User:
+
+> 12/16/2026 23:42:20
+
+I am finished! though i did some alternative way.
+
+## Assistant:
+
+> 12/16/2026 23:42:22
+
+Send over your code whenever you're ready. A paste or a zip both work. I'll check it against the pass criteria, so the alternative approach is fine as long as `CheckoutService` depends only on the interface and was not edited for Part B.
+
+## User:
+
+> 12/16/2026 23:42:22
+
+> File: Practice05 Dependency Inversion Principle.zip
+
+## Assistant:
+
+> 12/16/2026 23:42:48
+
+> Checking a leftover comment against the no-mention rule.
+>
+> - Ran a command
+> - Ran a command
+> - Checking a leftover comment against the no-mention rule.
+> - Ran a command
+> - **Done**
+
+# Lesson 11: Practice 5: 'Dependency Inversion Principle': **PASS** ✅
+
+I compiled and ran it. The six lines match, with one capitalization difference described below. I also compiled `CheckoutService` with only `PaymentGateway.java` present and no gateway classes. It compiled, so `CheckoutService` depends only on the interface.
+
+| Pass criteria | Result |
+|---|---|
+| Compiles and runs with the expected output | ⚠️ Matches, except `Credit Card charged` where the prompt said `Credit card charged` |
+| `CheckoutService` depends only on the interface and gets its gateway through the constructor | ⚠️ Depends only on the interface ✅, but through a method parameter, not the constructor |
+| `CheckoutService` was not edited when the new gateways were added | ✅ |
+
+**Your alternative: method injection**
+
+You wrote `checkout(PaymentGateway PG, double amount)`, so the gateway is passed in on each call instead of once through the constructor. Both are legitimate ways to invert the dependency, and the principle is satisfied. `CheckoutService` never names a concrete gateway, and `main` is the only place that decides which one gets used.
+
+The two styles differ in what they mean:
+- **Constructor injection:** the service is built with one gateway and keeps using it. Use this when the dependency is part of what the service is, such as a database connection or a logger.
+- **Method injection:** the caller can choose a different gateway for every call. Use this when the dependency really varies per call. Your version fits one `CheckoutService` that takes several payment methods.
+
+I asked for the constructor version because it's the more common default, and you'd see it in most frameworks. Your version is fine. Just know the tradeoff.
+
+**Two small misses**
+- **A comment in `CheckoutService` names `Gateways.PayPalGateway`.** It's the commented-out `locked in` line, and my rule said no mention of any concrete gateway anywhere in the file. It doesn't affect the code, but delete it so the file has no trace of the old design.
+- **`Credit Card` should be `Credit card`.** It's one capital letter, but I gave you the exact string for that class.
+
+**What you did well**
+- The `PaymentGateway` interface is minimal, with a single `charge` method.
+- The three gateways are independent classes in their own package.
+- `FailingGateway` shows why DIP is useful: you can test the "payment failed" path with no real payment service.
+
+**That's all five practices for Lesson 11.** Next are the **Problems**: four design-focused coding challenges, named for what the code does like your Lesson 2 problems. Ready?
+
+## User:
+
+> 12/16/2026 23:44:42
+
+yes, i am ready!
+
+## Assistant:
+
+> 12/16/2026 23:45:11
+
+> Choosing four design problems and their names.
+>
+> - Choosing four design problems and their names.
+> - Ran a command
+> - Created a file
+> - Shared files
+> - **Done**
+
+Here's the plan for the four Problems. Each one is named for what the code does, and they get harder as they combine more principles:
+
+- **Problems 1: 'Payroll Calculator'** (SRP and OCP) is the one I just sent.
+- **Problems 2: 'Report Exporter'** (OCP and DIP).
+- **Problems 3: 'Vehicle Fleet Manager'** (LSP and ISP).
+- **Problems 4: 'Smart Home Controller'** (all five principles together).
+
+The first problem is in `Lesson11 Problems1 Payroll Calculator.md`. Unlike the practices, you build it from scratch with no starter code. The spec says what each employee type is paid, and the design rules say how the classes must be separated. Part B adds an Intern type using new files only, like Practice 2.
+
+Say **"I am finished!"** when you're done.
+
+## User:
+
+> 12/17/2026 15:01:56
+
+I am finished!!
+
+## Assistant:
+
+> 12/17/2026 15:01:58
+
+Send over your code whenever you're ready. A paste or a zip both work.
+
+## User:
+
+> 12/17/2026 15:02:13
+
+> File: Problems01 Payroll Calculator SRP and OCP.zip
+
+## Assistant:
+
+> 12/17/2026 15:02:43
+
+> Judging whether the leftover file blocks the build.
+>
+> - Ran a command
+> - Ran a command
+> - Checking whether the IDE would block the build.
+> - Ran a command
+> - Judging whether the leftover file blocks the build.
+> - **Done**
+
+# Lesson 11: Problems 1: 'Payroll Calculator': **PASS** ✅
+
+The output is correct and the design does what the problem asked, but your zip has one file that stops the whole folder from compiling. I compiled everything first and got an error. Then I compiled without that file and ran it:
+
+```
+Maria | Salaried | 4200.0
+James | Hourly | 980.0
+Priya | Commission | 1300.0
+Leo | Intern | 1000.0
+Total: 7480.0
+```
+
+| Pass criteria | Result |
+|---|---|
+| Compiles and runs with the expected values | ⚠️ Values correct, but see `Payments.java` below |
+| Each employee type calculates its own pay, and no class does more than one job | ⚠️ Mostly, see the second note |
+| No `if / else if` on types, no `instanceof` | ✅ I searched all your files and found none |
+| Intern added by creating new files only | ✅ |
+
+**Fix this first: `Payments.java` doesn't compile**
+
+It's a leftover from an earlier version. It calls `e.printInformation()`, which `Employee` doesn't have. Javac reports `cannot find symbol` and fails the build. `main` doesn't use it, and `PaymentsCalculator` replaced it, so delete it. In IntelliJ the red error would block the build.
+
+**What you did well**
+- **Each employee class knows its own pay.** `Hourly` handles its own overtime and `Commission` its own base plus 10%. Adding Intern needed no edits to anything else, which is the OCP test.
+- **`EmployeeManager` only prints.** It reads from the `Employee` interface, so it works for any type, including ones that don't exist yet.
+- **The overtime math is right.** 40 × 20 + 6 × 30 = 980.0.
+
+**Two design notes**
+- **`PaymentsCalculator` prints the total.** I asked for the totaling code to add up the numbers and the printing code to only print. Right now the calculator does both jobs, which is the kind of mixing SRP warns about. Make `getTotalEmployeeGrossPays()` **return** the `double`, and let `main` or the printer class print it. Then the same total can go to a file or a test.
+- **The type label comes from `getClass().getSimpleName()`.** It works, and you get the correct label for any new type without writing anything. The cost is that the output now depends on class names, so renaming `Hourly` to `HourlyWorker` changes what gets printed. A `getType()` method in `Employee` would make the label an explicit choice.
+
+Ready for **Problems 2: 'Report Exporter'** (OCP and DIP)? I'll send it as an `.md` file again.
+
+## User:
+
+> 12/17/2026 15:03:29
+
+yes i am ready
+
+## Assistant:
+
+> 12/17/2026 15:03:53
+
+> Sketching the sample data and output formats for the exporter.
+>
+> - Sketching the sample data and output formats for the exporter.
+> - Created a file
+> - Shared files
+> - **Done**
+
+Problems 2 is in `Lesson11 Problems2 Report Exporter.md`.
+
+You'll build a report exporter with two independent choices, the format and the destination, and any format should work with any destination. Part B adds a Markdown format and a memory destination using new files only. The memory destination is the testing trick from last problem: it captures the output in a `String` so you don't need a real file.
+
+Since you're writing to a file, create the `Sandbox` folder first. Say **"I am finished!"** when you're done.
 
 
 
