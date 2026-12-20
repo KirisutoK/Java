@@ -1,5 +1,5 @@
 // Creation Date: December 18, 2026. at 9:47 AM
-// Last Modified: December 18, 2026. at  9:55 AM
+// Last Modified: December 19, 2026. at 11:57 PM
 
 public enum Priority {
     //==========CONSTANTS==========\\ NOTE: EACH CONSTANT IS A FIXED OBJECT. WITH A FIELD, THE FORMAT IS `CONSTANT(VALUE)`
@@ -9,5 +9,5 @@ public enum Priority {
 
     //==========CONSTRUCTOR==========\\ NOTE: TO ADD A VALUE FOR THE CONSTANT WHICH IS A FIXED OBJECT (NO NEED TO CALL CONSTRUCTOR BECAUSE IT AUTOMATICALLY RUNS DUE TO THE ENUM PROPERTY)
 
-    //==========GETTERS==========\\
+    //==========GETTERS==========\\ /
 }
