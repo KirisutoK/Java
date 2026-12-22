@@ -26,9 +26,16 @@ Above `bracketLambda`, write a comment listing **what the lambda left out** comp
 
 ## Step 2: A block-body lambda
 
-Create a formatter `reverse` that reverses the text: `hello` becomes `olleh`.
+Create a formatter `reverse` **as a lambda** (not an anonymous class) that reverses the text: `hello` becomes `olleh`.
 
-Use a **block body** (curly braces) with a `StringBuilder` inside, at least two statements, and an explicit `return`.
+Use a **block body** (curly braces) with a `StringBuilder` inside, at least two statements, and an explicit `return`:
+
+```java
+TextFormatter reverse = t -> {
+    // your statements here
+    return /* the result */;
+};
+```
 
 ## Step 3: Pass a lambda directly
 
